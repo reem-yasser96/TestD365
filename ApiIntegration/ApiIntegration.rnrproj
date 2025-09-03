@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <BuildTasksDirectory Condition=" '$(BuildTasksDirectory)' == ''">$(MSBuildProgramFiles32)\MSBuild\Microsoft\Dynamics\AX</BuildTasksDirectory>
+    <Model>SK_API_Integration</Model>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <OutputPath>bin</OutputPath>
+    <SchemaVersion>2.0</SchemaVersion>
+    <GenerateCrossReferences>True</GenerateCrossReferences>
+    <RunAppCheckerRules>False</RunAppCheckerRules>
+    <LogAppcheckerDiagsAsErrors>False</LogAppcheckerDiagsAsErrors>
+    <DeployOnline>False</DeployOnline>
+    <ProjectGuid>{9ee06820-174b-4436-9e4f-8e696345306a}</ProjectGuid>
+    <Name>ApiIntegration</Name>
+    <RootNamespace>ApiIntegration</RootNamespace>
+    <StartupObject>IntegrationJobClass</StartupObject>
+    <StartupType>Class</StartupType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <Configuration>Debug</Configuration>
+    <DBSyncInBuild>True</DBSyncInBuild>
+    <GenerateFormAdaptors>False</GenerateFormAdaptors>
+    <Company>
+    </Company>
+    <Partition>initial</Partition>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DataEntityExpandParentChildRelations>False</DataEntityExpandParentChildRelations>
+    <DataEntityUseLabelTextAsFieldName>False</DataEntityUseLabelTextAsFieldName>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <ItemGroup>
+    <Folder Include="Base Enums\" />
+    <Folder Include="Classes\" />
+    <Folder Include="Integration" />
+    <Folder Include="Integration\Common" />
+    <Folder Include="Tables\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="AxClass\HttpClientFactory">
+      <SubType>Content</SubType>
+      <Name>HttpClientFactory</Name>
+      <Link>Integration\Common\HttpClientFactory</Link>
+    </Content>
+    <Content Include="AxClass\HttpClientService">
+      <SubType>Content</SubType>
+      <Name>HttpClientService</Name>
+      <Link>Integration\Common\HttpClientService</Link>
+    </Content>
+    <Content Include="AxClass\HttpRequestDto">
+      <SubType>Content</SubType>
+      <Name>HttpRequestDto</Name>
+      <Link>Integration\Common\HttpRequestDto</Link>
+    </Content>
+    <Content Include="AxClass\HttpResponseDto">
+      <SubType>Content</SubType>
+      <Name>HttpResponseDto</Name>
+      <Link>Classes\HttpResponseDto</Link>
+    </Content>
+    <Content Include="AxClass\IntegrationJobClass">
+      <SubType>Content</SubType>
+      <Name>IntegrationJobClass</Name>
+      <Link>Classes\IntegrationJobClass</Link>
+    </Content>
+    <Content Include="AxClass\IntegrationLogger">
+      <SubType>Content</SubType>
+      <Name>IntegrationLogger</Name>
+      <Link>Integration\Common\IntegrationLogger</Link>
+    </Content>
+    <Content Include="AxClass\LogRequestDto">
+      <SubType>Content</SubType>
+      <Name>LogRequestDto</Name>
+      <Link>Classes\LogRequestDto</Link>
+    </Content>
+    <Content Include="AxClass\TokenRequestDto">
+      <SubType>Content</SubType>
+      <Name>TokenRequestDto</Name>
+      <Link>Classes\TokenRequestDto</Link>
+    </Content>
+    <Content Include="AxClass\TokenResponseDto">
+      <SubType>Content</SubType>
+      <Name>TokenResponseDto</Name>
+      <Link>Classes\TokenResponseDto</Link>
+    </Content>
+    <Content Include="AxEnum\HttpMethodEnum">
+      <SubType>Content</SubType>
+      <Name>HttpMethodEnum</Name>
+      <Link>Base Enums\HttpMethodEnum</Link>
+    </Content>
+    <Content Include="AxEnum\IntegrationLogLevelEnum">
+      <SubType>Content</SubType>
+      <Name>IntegrationLogLevelEnum</Name>
+      <Link>Base Enums\IntegrationLogLevelEnum</Link>
+    </Content>
+    <Content Include="AxEnum\IntegrationProviderEnum">
+      <SubType>Content</SubType>
+      <Name>IntegrationProviderEnum</Name>
+      <Link>Base Enums\IntegrationProviderEnum</Link>
+    </Content>
+    <Content Include="AxTable\IntegrationProviderParameters">
+      <SubType>Content</SubType>
+      <Name>IntegrationProviderParameters</Name>
+      <Link>Tables\IntegrationProviderParameters</Link>
+    </Content>
+    <Content Include="AxTable\IntegrationTokenCache">
+      <SubType>Content</SubType>
+      <Name>IntegrationTokenCache</Name>
+      <Link>Tables\IntegrationTokenCache</Link>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.Common.targets" />
+  <Import Project="$(BuildTasksDirectory)\Microsoft.Dynamics.Framework.Tools.BuildTasks.17.0.targets" />
+</Project>
